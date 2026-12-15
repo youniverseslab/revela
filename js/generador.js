@@ -1,0 +1,85 @@
+/* Revela · generador de portadas */
+/* ---------- generador de portadas ---------- */
+const KINDS={
+ album:{n:'Álbum de música',r:['1:1'],titles:['Luz de invierno','Ciudad dormida','Mareas','Noches de neón','Hacia el sur','Ruido blanco','Fuego lento','Horizonte perdido','Satélites','Verano eterno'],subs:['Los Faros','Marea Alta','Nadia Sol','Bruma','Club Polar','Las Lunas','Río Norte'],dets:['Nuevo álbum','Edición en vinilo','12 canciones','Cara A · Cara B','Ya disponible'],tags:['LP','Vol. 2','2026','Estéreo']},
+ revista:{n:'Revista',r:['4:5','3:4'],mast:['Ámbar','Norte','Plano','Grano','Estudio','Orbe','Marea'],titles:['La luz que nos queda','El arte de mirar despacio','Ciudades sin prisa','Nueva fotografía analógica'],subs:['Especial invierno','24 páginas de fotografía','Entrevista exclusiva'],dets:['Nº 12 · Diciembre 2026','Edición limitada','Número doble'],tags:['Nº 12','Invierno 26','6,50 €']},
+ cine:{n:'Cartel de cine',r:['2:3'],titles:['El último verano','Lejos de casa','La hora azul','Todo lo que fuimos','Nadie mira al mar','Desierto rojo'],subs:['Una película de Ana Ruiz','Una historia sobre volver','Basada en hechos reales'],dets:['Próximamente en cines','Estreno 14 de febrero','Solo en cines'],tags:['Selección oficial','Premio del público','Estreno mundial']},
+ libro:{n:'Portada de libro',r:['2:3'],titles:['Las casas vacías','El jardín de invierno','Cartas al norte','Lo que dice el agua','La isla quieta'],subs:['Marta Lozano','Iker Paz','Sol Vega','Leo Marín'],dets:['Novela','Relatos','Poesía','Ensayo'],tags:['Edición de bolsillo','Nueva traducción','Primera edición']},
+ evento:{n:'Evento',r:['A4','4:5'],titles:['Mercado de invierno','Noche de jazz','Festival de luz','Feria del libro','Cine bajo las estrellas'],subs:['Plaza Mayor','Sala Luna','Parque del Río','Centro Cultural'],dets:['Sáb 20 dic · 11:00','Vie 9 ene · 21:00','14—16 feb','Entrada libre'],tags:['Entrada libre','Música en directo','Todos los públicos'],grid:[['Fecha','20 dic'],['Lugar','Plaza Mayor'],['Hora','11:00']]},
+ podcast:{n:'Pódcast',r:['1:1'],titles:['Conversaciones lentas','Ruido de fondo','Mapas','Fuera de foco','Hablemos claro'],subs:['Con Nadia Sol','Episodio 24','Temporada 3'],dets:['Nuevo episodio cada lunes','Escúchalo ya','Ep. 24 · 48 min'],tags:['Pódcast','Ep. 24','T3']},
+ viaje:{n:'Viaje',r:['4:5','9:16'],titles:['Lisboa','Islandia','Costa norte','Atlas','Kioto','Patagonia','Diario de viaje'],subs:['Diario de viaje','Guía de rincones','7 días','Ruta en coche'],dets:['Primavera 2026','38°N 9°O','Capítulo 1'],tags:['Viaje','Nº 3','Guía']},
+ moda:{n:'Moda',r:['4:5','3:4'],titles:['Colección otoño','Nuevas formas','Silencio','Esencial','Textura'],subs:['Lookbook','Otoño · Invierno 26','Edición cápsula'],dets:['Ya disponible','Nueva colección','Hecho a mano'],tags:['OI26','Nº 01','Lookbook']},
+ redes:{n:'Redes sociales',r:['9:16','4:5','1:1'],titles:['Nuevo post','Esto lo cambia todo','Mis 5 consejos','Antes y después','Hoy toca'],subs:['Desliza para ver más','Guárdalo para luego','Enlace en la bio'],dets:['@tu.usuario','Parte 1','Leer más'],tags:['Nuevo','Parte 1','Consejos']}};
+const PAIRS=[[['Anton',400,0,1],['Space Mono',400]],[['Bebas Neue',400,0,1],['Inter',400]],[['Oswald',700,0,1],['Inter',400]],[['Playfair Display',900,1,0],['Inter',800]],[['Fraunces',900,0,0],['Space Mono',400]],[['Instrument Serif',400,1,0],['Inter',400]],[['DM Serif Display',400,0,0],['Space Mono',400]],[['Cormorant Garamond',600,1,0],['Inter',400]],[['Abril Fatface',400,0,0],['Inter',800]],[['Unbounded',800,0,1],['Space Mono',400]],[['Syne',800,0,1],['Inter',400]],[['Archivo Black',400,0,1],['Inter',400]],[['Rubik Mono One',400,0,1],['Space Mono',400]],[['Shrikhand',400,0,0],['Inter',800]],[['Permanent Marker',400,0,0],['Special Elite',400]],[['Special Elite',400,0,1],['Special Elite',400]]];
+const SCH={
+ foto:p=>{const a=vivid(p.acc);return{t:'#ffffff',a,blk:a,blkT:onC(a),ov:'#000000'}},
+ duo:(p,R)=>{const h=rgbHsl(hexRgb(p.acc))[0]+(R()<.5?0:180)+(R()-.5)*40,dk=hslHex(h+(R()<.5?20:-20),.65,.11),lt=hslHex(h,.95,.7);return{duo:[dk,lt],t:'#ffffff',a:lt,blk:lt,blkT:dk,ov:dk}},
+ bn:p=>{const a=vivid(p.acc);return{look:'x400',t:'#ffffff',a,blk:a,blkT:onC(a),ov:'#000000'}},
+ papel:p=>({t:'#ffffff',a:vivid(p.acc),blk:'#f3eee4',blkT:'#161412',ov:'#000000'}),
+ comp:p=>{const h=rgbHsl(hexRgb(p.acc))[0]+180,a=hslHex(h,.75,.56);return{t:'#ffffff',a,blk:a,blkT:onC(a),ov:hslHex(h+180,.5,.08)}},
+ noche:()=>({look:'nochecine',t:'#ffffff',a:'#ff4d6d',blk:'#ff4d6d',blkT:'#ffffff',ov:'#060a1a'})};
+const SCHN={foto:'color de la foto',duo:'duotono',bn:'B/N y acento',papel:'papel',comp:'complementario',noche:'nocturno'};
+const MC=mk(4,4).getContext('2d');
+function fitText(t,sp,maxW,maxS,ls=0){MC.font=`${sp.italic?'italic ':''}${sp.weight||400} 100px "${sp.font}", sans-serif`;let w=1;for(const l of (sp.upper?t.toUpperCase():t).split('\n'))w=Math.max(w,MC.measureText(l).width+ls*Math.max(0,[...l].length-1));return Math.max(10,Math.min(maxS,maxW*100/w))}
+function brk(t,n){const w=t.trim().split(/\s+/);if(n<=1||w.length<2)return t;n=Math.min(n,w.length);const tot=t.length,tgt=tot/n,out=[];let line='';for(const x of w){if(line&&(line+' '+x).length>tgt*1.15&&out.length<n-1){out.push(line);line=x}else line=line?line+' '+x:x}out.push(line);return out.join('\n')}
+const ARCH={
+ inferior:{n:'Titular inferior',f(c){const{sc,txt,R,hr}=c,my=.065/hr,t=brk(txt.title,R()<.6?2:1),s=Math.min(c.fit(t,860,R()<.5?260:190),.36*1000*hr/(.92*t.split('\n').length)),th=c.hN(s,t),yb=1-my;
+  return[S({kind:'grad',y:.7,h:.6,w:1,color:sc.ov,opacity:.9}),c.rule(.5,my+.03,.86,sc.t,.6),c.st(txt.det,{x:.07,y:my,align:'left'}),c.st(txt.tag,{x:.93,y:my,align:'right'}),c.st(txt.sub,{x:.07,y:yb-th-.035,align:'left',color:sc.a,size:26}),c.dt(t,{size:s,x:.07,y:yb-th/2,align:'left'})]}},
+ clasico:{n:'Clásico centrado',f(c){const{sc,txt,hr}=c,t=brk(txt.title,txt.title.split(' ').length>3?2:1),s=Math.min(c.fit(t,760,170),.3*1000*hr/(.92*t.split('\n').length)),th=c.hN(s,t),gap=.035;
+  return[S({w:1,h:1,color:sc.ov,opacity:.3}),c.rule(.5,.5-th/2-gap,.18,sc.t,.9),c.rule(.5,.5+th/2+gap,.18,sc.t,.9),c.st(txt.sub,{y:.5-th/2-gap-.04,ls:40,size:22}),c.dt(t,{size:s,y:.5}),c.st(txt.det,{y:1-.07/hr,size:20,ls:30}),c.st(txt.tag,{y:.07/hr,size:18,ls:40})]}},
+ suizo:{n:'Rejilla suiza',f(c){const{sc,txt,R,hr}=c,my=.07/hr,t=brk(txt.title,R()<.5?2:3),D2={...c.D,upper:true},s=Math.min(c.fit(t,860,230,D2),.42*1000*hr/(.9*t.split('\n').length)),th=c.hN(s,t,.9),top=.2;
+  return[S({kind:'grad',dir:'up',y:.3,h:.6,w:1,color:sc.ov,opacity:.75}),S({kind:'grad',y:.9,h:.2,w:1,color:sc.ov,opacity:.6}),c.vrule(.07,.5,1,sc.t,.35),c.vrule(.5,.5,1,sc.t,.35),c.vrule(.93,.5,1,sc.t,.35),c.rule(.5,top-.03,1,sc.t,.5),
+   c.st('Nº '+String(1+R()*9|0).padStart(2,'0'),{x:.07,y:my,align:'left'}),c.st(txt.tag,{x:.53,y:my,align:'left',fitW:300}),S({x:.88,y:my,w:.1,h:.1/hr,color:sc.a}),
+   c.dt(t,{...D2,size:s,x:.07,y:top+th/2,align:'left',lh:.9}),c.st(txt.det,{x:.07,y:1-my,align:'left',size:20,fitW:400}),c.st(txt.sub,{x:.53,y:1-my,align:'left',size:20,fitW:400})]}},
+ banda:{n:'Banda de color',f(c){const{sc,txt,R,hr}=c,t=brk(txt.title,R()<.5?1:2),s=Math.min(c.fit(t,840,170),.3*1000*hr/(.92*t.split('\n').length)),th=c.hN(s,t),y=.45+R()*.2,bh=th+.08/hr;
+  return[S({y,w:1,h:bh,color:sc.blk,opacity:.95}),c.dt(t,{size:s,y,color:sc.blkT,shadow:0}),c.st(txt.sub,{y:y-bh/2-.04,size:24}),c.st(txt.det,{y:y+bh/2+.04,size:20}),c.st(txt.tag,{y:.06/hr,size:18,ls:40})]}},
+ recuadro:{n:'Marco interior',f(c){const{sc,txt,hr}=c,m=.05,mh=.05/hr,t=brk(txt.title,2),s=Math.min(c.fit(t,720,160),.3*1000*hr/(.92*t.split('\n').length)),th=c.hN(s,t),yb=1-mh-.05/hr;
+  return[S({kind:'grad',y:.75,h:.5,w:1,color:sc.ov,opacity:.8}),S({kind:'outline',w:1-2*m,h:1-2*mh,color:sc.t,line:3}),c.st(txt.tag,{x:.1,y:mh+.05/hr,align:'left',fitW:380}),c.st(txt.det,{x:.9,y:mh+.05/hr,align:'right',fitW:380}),c.st(txt.sub,{x:.1,y:yb-th-.035,align:'left',color:sc.a,size:24}),c.dt(t,{size:s,x:.1,y:yb-th/2,align:'left'})]}},
+ vertical:{n:'Vertical',f(c){const{sc,txt,hr}=c,D2={...c.D,upper:true},t=txt.title,s=c.fit(t,900*hr,330,D2),xc=.06+s*.46/1000;
+  return[S({kind:'grad',dir:'left',x:.3,w:.6,h:1,color:sc.ov,opacity:.7}),c.dt(t,{...D2,size:s,x:xc,y:.5,rot:-90}),S({x:xc+s*.5/1000+.025,y:.5,w:.007,h:.8,color:sc.a}),c.st(txt.det,{x:.93,y:.08/hr,align:'right',fitW:500}),c.st(txt.tag,{x:.93,y:.08/hr+.05,align:'right',color:sc.a,fitW:500}),c.st(txt.sub,{x:.93,y:1-.08/hr,align:'right',size:24,fitW:560})]}},
+ circulo:{n:'Disco',f(c){const{sc,txt,R,hr}=c,dia=Math.min(.56+R()*.12,.7*hr),cy=hr<1?.47:.44,t=brk(txt.title,2),s=c.fit(t,dia*1000*.76,150),mul=R()<.35,rd=(dia+.05)/hr;
+  return[S({kind:'ellipse',x:.5,y:cy,w:dia,h:dia/hr,color:mul?sc.a:sc.blk,opacity:mul?1:.95,blend:mul?'multiply':'source-over'}),S({kind:'ring',x:.5,y:cy,w:dia+.05,h:rd,color:sc.t,line:2}),c.dt(t,{size:s,y:cy,color:mul?'#ffffff':sc.blkT,shadow:mul?30:0}),c.st(txt.sub,{y:Math.min(.95,cy+rd/2+.045),size:24}),c.st(txt.det,{x:.06,y:.06/hr,align:'left',size:18,fitW:420}),c.st(txt.tag,{x:.94,y:.06/hr,align:'right',size:18,fitW:420})]}},
+ eco:{n:'Eco',f(c){const{sc,txt,R,hr}=c,D2={...c.D,upper:true},t=txt.title,n=4,s=Math.min(c.fit(t,880,200,D2),.72*1000*hr/(n*.95)),step=s*.95/(1000*hr),y0=.5-(n-1)*step/2,col=R()<.5?sc.a:sc.t,out=[S({w:1,h:1,color:sc.ov,opacity:.35})];
+  for(let i=0;i<n;i++)out.push(c.dt(t,{...D2,size:s,y:y0+i*step,hollow:i<n-1,stroke:1.4,color:i<n-1?sc.t:col,opacity:i<n-1?.3+.2*i:1,shadow:0}));
+  out.push(c.st(txt.sub,{y:Math.min(.93,y0+(n-1)*step+step*.7+.02),size:24}),c.st(txt.tag,{y:.06/hr}));return out}},
+ partido:{n:'Partido',f(c){const{sc,txt,hr}=c,t=brk(txt.title,2),o={color:sc.blkT,shadow:0};
+  if(hr<1){const s=c.fit(t,400,140),th=c.hN(s,t);return[S({x:.75,y:.5,w:.5,h:1,color:sc.blk}),c.st(txt.sub,{...o,x:.55,y:.5-th/2-.07,align:'left',size:22,fitW:400}),c.dt(t,{...o,size:s,x:.55,y:.5,align:'left'}),c.rule(.65,.5+th/2+.05,.2,sc.blkT,.8),c.st(txt.det,{...o,x:.55,y:.5+th/2+.11,align:'left',size:20,fitW:400})]}
+  const top=.58,s=Math.min(c.fit(t,860,150),.2*1000*hr/(.92*t.split('\n').length)),th=c.hN(s,t);
+  return[S({x:.5,y:(1+top)/2,w:1,h:1-top,color:sc.blk}),c.st(txt.sub,{...o,x:.07,y:top+.05,align:'left',size:22}),c.dt(t,{...o,size:s,x:.07,y:top+.085+th/2,align:'left'}),c.rule(.17,top+.11+th,.2,sc.blkT,.8),c.st(txt.det,{...o,x:.07,y:1-.06/hr,align:'left',size:20,fitW:420}),c.st(txt.tag,{...o,x:.93,y:1-.06/hr,align:'right',size:20,fitW:420})]}},
+ revista:{n:'Revista',f(c){const{sc,txt,hr,pick}=c,mast=(txt.mast||txt.title.split(' ')[0]).toUpperCase(),D2={...c.D,upper:true},sm=Math.min(c.fit(mast,920,340,D2),.24*1000*hr/.85),mh=c.hN(sm,mast,.85),y0=.03/hr+mh/2,Dn={...c.D,upper:false},t=brk(txt.title,3),s=Math.min(c.fit(t,560,110,Dn),.26*1000*hr/(t.split('\n').length)),th=c.hN(s,t,1),ty=.64;
+  return[S({kind:'grad',dir:'up',y:.17,h:.34,w:1,color:sc.ov,opacity:.6}),S({kind:'grad',y:.78,h:.44,w:1,color:sc.ov,opacity:.75}),c.dt(mast,{...D2,size:sm,y:y0,lh:.85,shadow:0}),c.st(txt.tag,{x:.06,y:y0+mh/2+.03,align:'left',size:20,fitW:420}),c.st(txt.det,{x:.94,y:y0+mh/2+.03,align:'right',size:20,fitW:420}),
+   c.st(txt.sub,{x:.06,y:ty-th/2-.04,align:'left',color:sc.a,size:24,fitW:560}),c.dt(t,{...Dn,size:s,x:.06,y:ty,align:'left',lh:1}),c.st('+ '+pick(['Entrevista','Portafolio','Guía','Reportaje'])+' · '+pick(['12 páginas','especial','exclusiva']),{x:.06,y:ty+th/2+.04,align:'left',size:20,fitW:560}),S({kind:'barcode',x:.86,y:1-.08/hr,w:.13,h:.085/hr,color:'#111111'})]}},
+ minimal:{n:'Mínimo',f(c){const{sc,txt,R,hr}=c,t=txt.title,s=c.fit(t,600,64),y=R()<.5?.84:.5;
+  return[c.st(txt.tag,{y:.07/hr,size:18,bg:true,bgColor:sc.t,color:'#111111',shadow:0}),c.dt(t,{size:s,y,shadow:40}),c.st(txt.sub,{y:y+c.hN(s,t)/2+.035,size:18,ls:40}),c.st(txt.det,{y:1-.04/hr,size:16,opacity:.85})]}},
+ cartel:{n:'Cartel duotono',duo:1,f(c){const{sc,txt,R,hr}=c,D2={...c.D,upper:true},t=brk(txt.title,R()<.5?1:2),s=Math.min(c.fit(t,900,330,D2),.4*1000*hr/(.88*t.split('\n').length)),th=c.hN(s,t,.88),y=.05/hr+th/2,gy=1-.1/hr,cols=c.K.grid||[['Con',txt.sub],['Cuándo',txt.det],['Más',txt.tag]];
+  const out=[c.dt(t,{...D2,size:s,y,lh:.88,color:sc.a,shadow:0}),c.st(txt.sub,{y:y+th/2+.045,size:24,ls:30,shadow:0}),c.rule(.5,gy-.065/hr,.88,sc.t,.7)];
+  cols.forEach((g,i)=>{const x=.06+i*.31;out.push(c.st(g[0],{x,y:gy-.03/hr,align:'left',size:16,opacity:.7,shadow:0,fitW:280}),c.st(g[1],{x,y:gy+.012/hr,align:'left',size:22,shadow:0,fitW:280}))});return out}},
+ insignia:{n:'Insignia retro',pairs:['Shrikhand','Permanent Marker','Abril Fatface'],f(c){const{sc,txt,R,hr}=c,Dn={...c.D,upper:false},t=brk(txt.title,2),s=Math.min(c.fit(t,820,200,Dn),.34*1000*hr/(.92*t.split('\n').length)),bw=Math.min(.26,.3*hr);
+  return[S({kind:'stripes',x:.5,y:1-.05/hr,w:1,h:.07/hr,color:sc.a,cols:[sc.a,shade(sc.a,.18),sc.t]}),c.dt(t,{...Dn,size:s,y:.46,rot:-4,shadow:60}),S({kind:'burst',x:.8,y:.07/hr+bw/2/hr,w:bw,h:bw/hr,color:sc.a,pts:18,rot:R()*20}),c.st(txt.tag,{x:.8,y:.07/hr+bw/2/hr,size:Math.round(bw*110),rot:-12,color:onC(sc.a),shadow:0,fitW:bw*1000*.6}),c.st(txt.sub,{y:.46+c.hN(s,t)/2+.06,size:26}),c.st(txt.det,{y:1-.15/hr,size:20})]}},
+ numero:{n:'Número gigante',f(c){const{sc,txt,hr,pick}=c,num=pick(['07','24','19','03','86','12','01']),D2={...c.D,upper:true},sn=Math.min(c.fit(num,640,560,D2),.42*1000*hr/.92),nh=c.hN(sn,num),ny=.06/hr+nh/2,t=brk(txt.title,2),s=Math.min(c.fit(t,800,120),.22*1000*hr/(.92*t.split('\n').length)),th=c.hN(s,t);
+  return[S({kind:'grad',y:.75,h:.5,w:1,color:sc.ov,opacity:.7}),c.dt(num,{...D2,size:sn,x:.06,y:ny,align:'left',hollow:true,stroke:1.2,shadow:0}),c.st(txt.sub,{x:.07,y:ny+nh/2+.04,align:'left',color:sc.a,size:24}),c.dt(t,{size:s,x:.07,y:1-.1/hr-th/2,align:'left'}),c.st(txt.det,{x:.07,y:1-.05/hr,align:'left',size:18,fitW:500}),c.st(txt.tag,{x:.94,y:.06/hr,align:'right',fitW:300})]}}};
+function genDesign(d,rec){const R=rng(rec.seed),pick=a=>a[R()*a.length|0],p=pal(d),K=KINDS[rec.kind],A=ARCH[rec.arch];
+ if(!rec.keep)d.ratio=rec.ratio;const[W,H]=docSize(d),hr=H/W,F=PAIRS[rec.pair],sc=SCH[rec.scheme](p,R);
+ const D={font:F[0][0],weight:F[0][1],italic:!!F[0][2],upper:!!F[0][3]},Sx={font:F[1][0],weight:F[1][1],upper:true};
+ const txt={title:rec.title||pick(K.titles),sub:rec.sub||pick(K.subs),det:rec.det||pick(K.dets),tag:pick(K.tags),mast:K.mast?pick(K.mast):null};
+ const c={R,pick,hr,D,sc,txt,K,
+  fit:(t,maxW,maxS,spec=D,ls=0)=>fitText(t,spec,maxW,maxS,ls),
+  hN:(s,t,lh=.92)=>s*lh*t.split('\n').length/(1000*hr),
+  dt:(t,o={})=>T(t,{...D,lh:.92,color:sc.t,shadow:20,...o}),
+  st:(t,o={})=>{const{fitW,...q}=o,ls=q.ls??22,sz=q.size||22;return T(t,{font:Sx.font,weight:Sx.weight,upper:true,ls,color:sc.t,shadow:30,...q,size:Math.min(sz,fitText(t,Sx,fitW||860,sz,ls))})},
+  rule:(x,y,w,col,op=.8)=>S({x,y,w,h:2/(1000*hr),color:col,opacity:op}),
+  vrule:(x,y,h,col,op=.5)=>S({x,y,w:2/1000,h,color:col,opacity:op})};
+ const ls=A.f(c);d.layers=d.layers.filter(L=>L.type==='image').concat(ls);d.sel=(ls.find(L=>L.type==='text')||d.layers[0]).id;
+ resetLookFx(d,sc.look||rec.look);if(sc.duo)d.duo={on:true,a:sc.duo[0],b:sc.duo[1],amt:100};
+ Object.assign(d.fx,{grain:rec.grain,tex:rec.tex,texAmt:rec.texAmt})}
+let GEN=[],LASTREC=null,GENK=0;
+function makeRec(base,arch){const r=Math.random,pick=a=>a[r()*a.length|0],kind=base?base.kind:($('#gKind').value||pick(Object.keys(KINDS))),A=ARCH[arch],K=KINDS[kind];
+ const pairs=A.pairs?PAIRS.map((p,i)=>A.pairs.includes(p[0][0])?i:-1).filter(i=>i>=0):PAIRS.map((_,i)=>i),scheme=A.duo?'duo':pick(['foto','foto','duo','bn','papel','comp','noche']);
+ return{seed:r()*1e9|0,kind,arch,pair:pick(pairs),scheme,ratio:pick(K.r),keep:$('#gKeep').checked,title:$('#gT').value.trim(),sub:$('#gS').value.trim(),det:$('#gD').value.trim(),
+  look:scheme==='foto'&&r()<.7?pick(['blockbuster','copia','indie','horadorada','moody','tealmatte','negcine','c400','f400','e100','k64','g200','teal','anamorfico','a200','u400','bleach','rosa','nordico']):'',grain:pick([0,10,18,28]),tex:r()<.35?pick(['papel','polvo','fotocopia','semitono','grunge','pliegue','rayas','acuarela']):'none',texAmt:30+r()*35|0}}
+async function generate(base){const d=cur();if(!d){toast('Abre una foto primero');return}await FONTP;const keys=Object.keys(ARCH).sort(()=>Math.random()-.5);
+ GEN=Array.from({length:6},(_,i)=>makeRec(base,base?base.arch:keys[i%keys.length]));GENK++;renderGen()}
+async function renderGen(){const d=cur(),el=$('#genGrid'),k=GENK;if(!d||!GEN.length)return;THK.g=d.id+'|'+GENK;
+ el.innerHTML=GEN.map((g,i)=>`<button class="card" data-act="gapply" data-v="${i}"><span class="tb"><canvas width="10" height="10"></canvas></span>${esc(ARCH[g.arch].n)}<small>${esc(KINDS[g.kind].n)} · ${esc(SCHN[g.scheme])}</small></button>`).join('');
+ const cvs=$$('#genGrid canvas');for(let i=0;i<GEN.length;i++){await new Promise(r=>setTimeout(r,10));if(k!==GENK)return;const c=Object.assign(JSON.parse(snap(d)),{id:d.id,origR:d.origR,hist:[],fut:[]});genDesign(c,GEN[i]);const r=render(c,{scale:.17,thumb:true});cvs[i].width=r.width;cvs[i].height=r.height;cvs[i].getContext('2d').drawImage(r,0,0)}}
+

@@ -1,0 +1,15 @@
+/* Revela · variables de color, tema claro/oscuro y reglas generales */
+/* VOICE: un cuarto oscuro tranquilo; las herramientas callan y la foto manda
+   IDEA: la mesa de revelado — tira de negativos abajo, luz de seguridad roja como único acento
+   PICTURE: la propia foto en el centro, grande, con su marco y sombra
+   COLOUR & TYPE: grafito neutro que no tiñe la foto, acento rojo de seguridad #ff5a36; Figtree
+   LAYOUT: herramientas · panel · lienzo · capas; en móvil lienzo arriba y panel debajo */
+:root{color-scheme:light dark;--bg:light-dark(#e8e6e1,#121212);--pn:light-dark(#f7f6f3,#1b1b1b);--pn2:light-dark(#ecebe6,#252525);--ln:light-dark(#d6d3cc,#313131);--ink:light-dark(#1a1917,#ecebe7);--mu:light-dark(#67645d,#a09e98);--st:light-dark(#d4d1ca,#0b0b0b);--acc:#ff5a36}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Figtree,system-ui,sans-serif;overflow:hidden}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}

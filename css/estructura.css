@@ -1,0 +1,19 @@
+/* Revela · cabecera, botones, barra de herramientas y paneles */
+.app{display:grid;grid-template-rows:56px minmax(0,1fr);height:100dvh}
+header{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--ln);background:var(--pn)}
+.logo{font:700 20px/1 Figtree,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
+.logo .mark{width:30px;height:30px;flex:none}
+.docn{color:var(--mu);margin-left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sp{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--ln);background:var(--pn);cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--pn2)}.btn.ic{width:40px;padding:0}.btn:disabled{opacity:.35;cursor:default}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}.btn.pri:hover{filter:brightness(1.07)}
+.btn.wide{width:100%;margin-top:8px}
+main{display:grid;grid-template-columns:76px 320px minmax(0,1fr) 272px;min-height:0}
+.rail{display:flex;flex-direction:column;gap:2px;padding:8px 6px;border-right:1px solid var(--ln);background:var(--pn);overflow:auto}
+.rail button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border:0;border-radius:10px;background:none;cursor:pointer;font-size:13px;color:var(--mu)}
+.rail button:hover{color:var(--ink)}.rail button.on{background:var(--pn2);color:var(--ink)}.rail button.on svg{stroke:var(--acc)}
+.panel,aside{background:var(--pn);overflow:auto;padding:16px 16px 28px}
+.panel{border-right:1px solid var(--ln)}aside{border-left:1px solid var(--ln)}
+h2{font-size:19px;margin:0 0 4px;letter-spacing:-.01em}h3{font-size:13px;color:var(--mu);font-weight:600;margin:20px 0 8px}
+.hint{color:var(--mu);font-size:13px;margin:0 0 12px}

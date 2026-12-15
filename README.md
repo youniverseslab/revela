@@ -1,6 +1,6 @@
 # Revela · editor de fotos
 
-Editor de fotos que funciona entero en el navegador, en un solo archivo `index.html`. No usa servidor, no necesita compilar nada y no tiene dependencias que instalar. Mezcla la idea de capas de Photoshop con los ajustes y presets de Lightroom y el etalonaje de DaVinci Resolve, pero con un uso más sencillo. Incluye también un generador de portadas y carteles.
+Editor de fotos que funciona entero en el navegador: `index.html` con su CSS en `css/` y su JavaScript en `js/`. No usa servidor, no necesita compilar nada y no tiene dependencias que instalar. Mezcla la idea de capas de Photoshop con los ajustes y presets de Lightroom y el etalonaje de DaVinci Resolve, pero con un uso más sencillo. Incluye también un generador de portadas y carteles.
 
 - **Web publicada:** https://youniverseslab.github.io/revela
 - **Repositorio:** https://github.com/youniverseslab/revela (rama `main`, GitHub Pages sirve `index.html` desde la raíz)
@@ -12,16 +12,20 @@ Editor de fotos que funciona entero en el navegador, en un solo archivo `index.h
 
 Lee esto antes de tocar el código. Lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects` (cómo se trabaja en YOUNIVERSES Lab) y, al terminar, actualiza la ficha de Revela en PROjects (estado y siguiente paso).
 
-1. **Todo está en `index.html`**, unas 140 KB con HTML, CSS y JavaScript en línea. Los CSS van repartidos en bloques `<style>` por secciones y todo el JS está en un único `<script>` al final, envuelto en `{ … }`.
+1. **Archivos** (separados el 16/12/2026 sin cambiar nada de cómo se ve ni de cómo funciona):
+   - `index.html`: solo la estructura de la página y la lista de estilos y scripts.
+   - `css/`: `base` (colores y tema), `estructura` (cabecera, botones, herramientas y paneles), `controles` (controles del panel) y `lienzo` (lienzo, tira, capas, avisos y móvil), en ese orden.
+   - `js/`: un archivo por función, que se cargan en este orden: `utilidades`, `catalogo` (proporciones, tipografías, texturas, marcos y estilos `FP`/`LOOKS`), `estado`, `historial`, `revelado` (`develop`, `lookParams`), `texturas`, `efectos` (`overlays`), `marcos` (`framed`, `frameGeo`), `capas` (`render`), `paleta`, `plantillas`, `generador` (`KINDS`, `PAIRS`, `SCH`, `ARCH`, `genDesign`), `interfaz` (`syncAll`, `showTab`), `lienzo` (`req`, `draw`), `eventos` (`act` y atajos), `importar`, `exportar`, `ejemplo` e `inicio`.
+   - Son scripts normales que comparten las variables, no módulos `import`/`export`: así se sigue abriendo con doble clic en `index.html`, sin servidor. **El orden importa:** `inicio.js` va siempre el último, porque arranca la app y lanza lo que va por detrás (ajuste al cambiar el tamaño, carga de tipografías). Un archivo nuevo se añade antes de `inicio.js`.
 2. **No hay framework ni proceso de compilación.** Todo es JavaScript sin librerías y Canvas 2D. Lo único externo es:
    - Google Fonts (21 familias tipográficas).
    - JSZip 3.10.1 desde cdnjs, que se carga solo al exportar varias fotos a la vez.
-3. **Hay dos copias de la app que deben ir a la par:**
-   - El artefacto de Claude ("Revela · editor de fotos") es donde se prueba primero.
-   - El repo de GitHub es la versión pública. Su `index.html` lleva una línea más en el `<head>`: `<meta name="description" …>`.
+3. **Copias de la app:**
+   - El repo de GitHub es la versión pública y la de referencia. Su `index.html` lleva una línea más en el `<head>`: `<meta name="description" …>`.
+   - El artefacto de Claude ("Revela · editor de fotos") era una copia de un solo archivo donde se probaba primero. Desde la separación en archivos ya no es igual que el repo: si se vuelve a usar, hay que actualizarlo a partir de los archivos del repo.
 4. **Forma de trabajar acordada con el usuario:** primero se actualiza el artefacto y después se pregunta antes de subir a GitHub. No se sube sin que el usuario lo confirme.
 5. **Comprobaciones antes de publicar:**
-   - Sintaxis del script con `node --check`.
+   - Sintaxis de cada script con `node --check js/*.js` (uno por uno).
    - Una prueba en Chromium sin interfaz con Playwright, que no tiene que dar errores en consola.
 6. **Fuera de claude.ai**, la descarga usa un enlace `<a download>`. Dentro de un artefacto de Claude usa la capacidad `downloads` (`window.claude.use('downloads')`), declarada en el artefacto.
 
@@ -155,9 +159,8 @@ Lee esto antes de tocar el código. Lee también el `CONTEXTO.md` del repositori
 # abrir directamente
 xdg-open index.html            # o doble clic
 
-# comprobar sintaxis del script
-python3 -c "import re;s=open('index.html').read();open('/tmp/a.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])"
-node --check /tmp/a.js
+# comprobar la sintaxis de cada script
+for f in js/*.js; do node --check "$f"; done
 ```
 
 Sin conexión no cargan las fuentes de Google y se usan las de reserva. Todo lo demás funciona igual.
