@@ -8,7 +8,7 @@ const toBlob=c=>new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('el navega
 const fname=d=>((d.name||'foto').replace(/[^\p{L}\p{N} _.-]+/gu,'').trim()||'foto')+'-revela.'+EXP.fmt;
 const fontsFor=d=>Promise.all(d.layers.filter(L=>L.type==='text').map(L=>document.fonts.load(fontStr(L,40))).concat(document.fonts.load('40px VT323'),document.fonts.load('600 40px Caveat'))).catch(()=>{});
 function busy(m){const b=$('#busy');b.hidden=!m;if(m)b.textContent=m}
-async function zipLib(){if(window.JSZip)return window.JSZip;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});return window.JSZip}
+async function zipLib(){if(window.JSZip)return window.JSZip;await new Promise((ok,no)=>{const s=document.createElement('script');s.src='js/lib/jszip.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});return window.JSZip}
 async function doExport(all){const list=all?DOCS:[cur()].filter(Boolean);if(!list.length){toast('Abre una foto primero');return}
  try{const out=[];for(let i=0;i<list.length;i++){busy(list.length>1?`Procesando ${i+1} de ${list.length}…`:'Procesando a tamaño completo…');await new Promise(r=>setTimeout(r,40));const d=list[i];await fontsFor(d);out.push([fname(d),await toBlob(render(d,{scale:expScale(d),full:true}))])}
   busy('');let ok;if(out.length===1)ok=await saveBlob(out[0][1],out[0][0]);

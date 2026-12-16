@@ -17,9 +17,11 @@ Lee esto antes de tocar el código. Lee también el `CONTEXTO.md` del repositori
    - `css/`: `base` (colores y tema), `estructura` (cabecera, botones, herramientas y paneles), `controles` (controles del panel) y `lienzo` (lienzo, tira, capas, avisos y móvil), en ese orden.
    - `js/`: un archivo por función, que se cargan en este orden: `utilidades`, `catalogo` (proporciones, tipografías, texturas, marcos y estilos `FP`/`LOOKS`), `estado`, `historial`, `revelado` (`develop`, `lookParams`), `texturas`, `efectos` (`overlays`), `marcos` (`framed`, `frameGeo`), `capas` (`render`), `paleta`, `plantillas`, `generador` (`KINDS`, `PAIRS`, `SCH`, `ARCH`, `genDesign`), `interfaz` (`syncAll`, `showTab`), `lienzo` (`req`, `draw`), `eventos` (`act` y atajos), `importar`, `exportar`, `ejemplo` e `inicio`.
    - Son scripts normales que comparten las variables, no módulos `import`/`export`: así se sigue abriendo con doble clic en `index.html`, sin servidor. **El orden importa:** `inicio.js` va siempre el último, porque arranca la app y lanza lo que va por detrás (ajuste al cambiar el tamaño, carga de tipografías). Un archivo nuevo se añade antes de `inicio.js`.
-2. **No hay framework ni proceso de compilación.** Todo es JavaScript sin librerías y Canvas 2D. Lo único externo es:
-   - Google Fonts (21 familias tipográficas).
-   - JSZip 3.10.1 desde cdnjs, que se carga solo al exportar varias fotos a la vez.
+2. **No hay framework ni proceso de compilación.** Todo es JavaScript sin librerías y Canvas 2D. No carga nada de fuera (desde el 16/12/2026):
+   - Las 21 tipografías están en `fuentes/` y se declaran en `css/fuentes.css`. Son los mismos archivos que servía Google Fonts (comprobados byte a byte; Oswald, dibujado igual píxel a píxel). Salen de los paquetes `@fontsource` de npm.
+   - JSZip 3.10.1 está en `js/lib/jszip.min.js` (idéntico al de cdnjs). Se carga solo al exportar varias fotos a la vez.
+   - Usa el kit común del Lab (`/kit/kit.css` y `/kit/kit.js`) para la cabecera y el modo claro/oscuro.
+   - **Funciona sin conexión** con `sw.js` (caché `revela-vN`, que solo borra sus propias copias). Primero intenta la red, así que siempre se ve la última versión. Guarda al instalar la app, el kit, JSZip y las tipografías latinas; las de otros alfabetos, la primera vez que se usan. **Al añadir o renombrar un archivo, ponlo en la lista de `sw.js` y sube la versión.**
 3. **Copias de la app:**
    - El repo de GitHub es la versión pública y la de referencia. Su `index.html` lleva una línea más en el `<head>`: `<meta name="description" …>`.
    - El artefacto de Claude ("Revela · editor de fotos") era una copia de un solo archivo donde se probaba primero. Desde la separación en archivos ya no es igual que el repo: si se vuelve a usar, hay que actualizarlo a partir de los archivos del repo.
@@ -163,7 +165,7 @@ xdg-open index.html            # o doble clic
 for f in js/*.js; do node --check "$f"; done
 ```
 
-Sin conexión no cargan las fuentes de Google y se usan las de reserva. Todo lo demás funciona igual.
+Abierta con doble clic no hay kit (no aparece la cabecera del Lab) ni modo sin conexión; todo lo demás funciona igual.
 
 ---
 
