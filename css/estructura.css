@@ -1,5 +1,5 @@
 /* Revela · cabecera, botones, barra de herramientas y paneles */
-.app{display:grid;grid-template-rows:56px minmax(0,1fr);height:100dvh}
+.app{display:grid;grid-template-rows:56px minmax(0,1fr);height:calc(100dvh - var(--yv-cabecera-alto,0px))}
 header{display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--ln);background:var(--pn)}
 .logo{font:700 20px/1 Figtree,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:9px}
 .logo .mark{width:30px;height:30px;flex:none}
