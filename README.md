@@ -8,6 +8,10 @@ Editor de fotos que funciona entero en el navegador: `index.html` con su CSS en 
 
 ---
 
+## Comprobación automática
+
+En cada subida, GitHub ejecuta `node scripts/comprobar.mjs` (`.github/workflows/comprobar.yml`). Revisa que el JavaScript no tenga errores de sintaxis (también el de dentro de los HTML), que los JSON se puedan leer y que existan los archivos a los que apuntan los HTML, los CSS, el manifest y la lista del service worker. Si algo falla, la subida sale con una ✗ roja y llega un correo. Se puede lanzar a mano antes de subir. Es el mismo script en todas las apps del Lab que lo usan.
+
 ## Para otro chat o asistente que retome este proyecto
 
 Lee esto antes de tocar el código. Lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects-datos` (cómo se trabaja en YOUNIVERSES Lab) y, al terminar, actualiza la ficha de Revela en PROjects (estado y siguiente paso).
