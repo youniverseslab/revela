@@ -10,7 +10,7 @@ Editor de fotos que funciona entero en el navegador: `index.html` con su CSS en 
 
 ## Para otro chat o asistente que retome este proyecto
 
-Lee esto antes de tocar el código. Lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects` (cómo se trabaja en YOUNIVERSES Lab) y, al terminar, actualiza la ficha de Revela en PROjects (estado y siguiente paso).
+Lee esto antes de tocar el código. Lee también el `CONTEXTO.md` del repositorio privado `youniverseslab/projects-datos` (cómo se trabaja en YOUNIVERSES Lab) y, al terminar, actualiza la ficha de Revela en PROjects (estado y siguiente paso).
 
 1. **Archivos** (separados el 16/12/2026 sin cambiar nada de cómo se ve ni de cómo funciona):
    - `index.html`: solo la estructura de la página y la lista de estilos y scripts.
